@@ -1,0 +1,16 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+
+backend/data/
+data/
+
+node_modules/
+frontend/.next/
+frontend/out/
+
+.DS_Store

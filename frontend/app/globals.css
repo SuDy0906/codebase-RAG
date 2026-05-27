@@ -1,0 +1,95 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-zinc-950 text-zinc-100 min-h-screen antialiased;
+}
+
+html.light body {
+  @apply bg-zinc-100 text-zinc-900;
+}
+
+html.light .border-zinc-800 {
+  @apply border-zinc-300;
+}
+
+html.light .bg-zinc-800 {
+  @apply bg-zinc-200;
+}
+
+html.light .bg-zinc-900 {
+  @apply bg-white;
+}
+
+html.light .bg-zinc-950 {
+  @apply bg-zinc-50;
+}
+
+html.light .text-zinc-400,
+html.light .text-zinc-500 {
+  @apply text-zinc-600;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-zinc-800/40 bg-zinc-900/20;
+  }
+
+  .panel-body {
+    @apply p-5 space-y-4;
+  }
+
+  .panel-inset {
+    @apply rounded-lg bg-zinc-950/30 border border-zinc-800/30;
+  }
+
+  .btn-primary {
+    @apply px-5 py-2.5 rounded-xl bg-indigo-600 text-sm font-medium hover:bg-indigo-500 disabled:opacity-50 transition-colors;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 rounded-xl bg-zinc-800 text-sm font-medium hover:bg-zinc-700 disabled:opacity-50 transition-colors;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl bg-zinc-950/50 border border-zinc-700/80 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/50;
+  }
+
+  .textarea-resize {
+    resize: vertical;
+    overflow: auto;
+  }
+
+  .mindmap-edge-glow {
+    animation: mindmap-pulse 2.2s ease-in-out infinite;
+  }
+
+  .mindmap-flow-arc {
+    animation: mindmap-dash 1.4s linear infinite;
+  }
+}
+
+@keyframes mindmap-pulse {
+  0%,
+  100% {
+    stroke-opacity: 0.65;
+  }
+  50% {
+    stroke-opacity: 1;
+  }
+}
+
+@keyframes mindmap-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
